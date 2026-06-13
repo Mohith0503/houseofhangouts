@@ -2,11 +2,15 @@ import { Resend } from 'resend'
 import type { Booking, Event } from '@/types'
 import { formatEventDate, formatEventTime, formatCurrency } from '@/lib/utils'
 
-const resend = new Resend(process.env.RESEND_API_KEY)
 const FROM = 'Chinna Viramam <tickets@chinnaviramam.in>'
 
 const emailEnabled =
   !!process.env.RESEND_API_KEY && !process.env.RESEND_API_KEY.includes('placeholder')
+
+// Lazy init — Resend throws at construction if key is missing/invalid
+function getResend(): Resend {
+  return new Resend(process.env.RESEND_API_KEY!)
+}
 
 export async function sendConfirmationEmail(
   booking: Booking,
@@ -18,7 +22,7 @@ export async function sendConfirmationEmail(
     return { success: true }
   }
   try {
-    const { error } = await resend.emails.send({
+    const { error } = await getResend().emails.send({
       from: FROM,
       to: booking.email,
       subject: `Your ticket is confirmed — ${event.title}`,
@@ -41,7 +45,7 @@ export async function sendRejectionEmail(
     return { success: true }
   }
   try {
-    const { error } = await resend.emails.send({
+    const { error } = await getResend().emails.send({
       from: FROM,
       to: booking.email,
       subject: `Booking update — ${event.title}`,

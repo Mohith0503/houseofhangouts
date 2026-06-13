@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Chinna Viramam — Web App
 
-## Getting Started
+Intimate live jam session booking platform. Customers book tickets, pay via UPI manually, and receive a QR-coded ticket via email after admin verification.
 
-First, run the development server:
+---
+
+## Stack
+
+- **Next.js 14** (App Router, TypeScript, Tailwind CSS)
+- **Supabase** — PostgreSQL database, Auth, Storage (free tier)
+- **Resend** — Transactional emails with QR tickets (free tier: 3k/month)
+- **Vercel** — Hosting (free tier)
+
+---
+
+## Setup
+
+### 1. Clone & install
+
+```bash
+git clone <repo-url>
+cd chinna_viramam
+npm install
+```
+
+### 2. Supabase project
+
+1. Go to [supabase.com](https://supabase.com) and create a free project
+2. In **SQL Editor**, run both migration files in order:
+   - `supabase/migrations/001_initial_schema.sql`
+   - `supabase/migrations/002_rls_policies.sql`
+3. In **Storage**, create two **public** buckets:
+   - `event-posters`
+   - `payment-screenshots`
+4. Copy your project URL and API keys from **Settings → API**
+
+### 3. Environment variables
+
+```bash
+cp .env.example .env.local
+```
+
+| Variable | Where to find |
+|---|---|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase → Settings → API → Project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase → Settings → API → anon public |
+| `SUPABASE_SERVICE_ROLE_KEY` | Supabase → Settings → API → service_role secret |
+| `RESEND_API_KEY` | resend.com → API Keys |
+
+### 4. Add the first admin user
+
+In Supabase Dashboard → **Authentication → Users** → **Invite user** → enter admin email. Any authenticated Supabase user has admin access.
+
+### 5. Run locally
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Public site: http://localhost:3000
+- Admin panel: http://localhost:3000/admin
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 6. Configure UPI in Admin
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Go to `/admin/settings` and enter your UPI ID + upload a QR code image.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Vercel Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push to GitHub
+2. Vercel → New Project → import repo
+3. Add all 4 env variables under Environment Variables
+4. Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## Resend Email Setup
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Sign up at [resend.com](https://resend.com)
+2. Add and verify your domain under **Domains**
+3. Update `FROM` in `src/lib/resend/index.ts` to your verified domain email
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+For testing without a domain, temporarily use `onboarding@resend.dev` as FROM.
+
+---
+
+## Booking Flow
+
+```
+Customer fills form + pays UPI → uploads screenshot + UTR
+        ↓
+Booking created "pending_verification" (tickets reserved atomically in DB)
+        ↓
+Admin reviews screenshot + UTR in /admin/bookings
+        ↓
+Admin confirms → QR ticket generated → confirmation email sent
+        ↓
+Customer shows QR at venue → admin scans at /admin/checkin
+```
+
+---
+
+## Supabase Storage Bucket Policies
+
+For `event-posters`: allow anon SELECT (public images).
+For `payment-screenshots`: keep private (admin only via service role key).
+
+In Supabase → Storage → select bucket → Policies → New Policy → For full customization:
+- `event-posters`: anon can SELECT
+- `payment-screenshots`: no public access
+
+---
+
+## Concurrent Booking Safety
+
+Ticket reservation uses `create_booking()` PostgreSQL RPC with `SELECT FOR UPDATE`, serializing concurrent requests at the DB level to prevent overselling.
+
+---
+
+## Payment Gateway (Future)
+
+Schema is gateway-ready. To add Razorpay/Cashfree later, add `payment_order_id` and `payment_gateway` columns to `bookings` and replace the manual UPI flow with a payment widget + webhook auto-confirm.

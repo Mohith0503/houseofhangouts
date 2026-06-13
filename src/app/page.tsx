@@ -36,13 +36,13 @@ export default async function HomePage() {
 
       <main className="pt-14">
         {/* ── Hero ─────────────────────────────────────────────────── */}
-        <section className="relative py-16 sm:py-0 sm:min-h-[90vh] flex flex-col items-center justify-center px-4 text-center overflow-hidden">
+        <section className="relative min-h-[90vh] flex flex-col items-center justify-center px-4 text-center overflow-hidden">
           <div className="absolute inset-0 pointer-events-none">
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand/5 rounded-full blur-3xl" />
           </div>
 
           <div className="relative max-w-2xl mx-auto animate-slide-up">
-            <p className="section-label mb-4 sm:mb-6">Welcome to</p>
+            <p className="section-label mb-6">Welcome to</p>
 
             <h1 className="font-telugu text-5xl sm:text-7xl text-ink mb-3 leading-tight">
               చిన్న విరామం
@@ -52,7 +52,7 @@ export default async function HomePage() {
               Chinna Viramam
             </p>
 
-            <div className="flex items-center justify-center gap-3 my-4 sm:my-6">
+            <div className="flex items-center justify-center gap-3 my-6">
               <div className="h-px w-12 bg-warm-pebble" />
               <p className="font-sans text-sm tracking-[3px] text-brand uppercase">
                 Pause · Feel · Connect
@@ -60,27 +60,27 @@ export default async function HomePage() {
               <div className="h-px w-12 bg-warm-pebble" />
             </div>
 
-            <p className="font-sans text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mx-auto mb-7 sm:mb-10">
+            <p className="font-sans text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mx-auto mb-10">
               Not a concert. Not a festival. Just a small gathering of music lovers,
               a live band, and 1–2 hours of pure, unfiltered music — at your favourite cafe.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href="#events" className="btn-primary w-full sm:w-auto">
+              <a href="#events" className="btn-primary">
                 See Upcoming Events
               </a>
               <a
                 href={(settings as AdminSettings | null)?.instagram_url ?? 'https://www.instagram.com/chinna_viramam'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline w-full sm:w-auto"
+                className="btn-outline"
               >
                 Follow on Instagram
               </a>
             </div>
           </div>
 
-          <div className="hidden sm:block absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
             <div className="w-5 h-8 rounded-full border border-warm-stone flex items-start justify-center pt-1.5">
               <div className="w-1 h-2 bg-ink-faint rounded-full" />
             </div>
@@ -88,7 +88,7 @@ export default async function HomePage() {
         </section>
 
         {/* ── The Concept ───────────────────────────────────────────── */}
-        <section className="py-14 sm:py-20 px-4 bg-warm-sand">
+        <section className="py-20 px-4 bg-warm-sand">
           <div className="max-w-3xl mx-auto text-center">
             <p className="section-label mb-4">The Concept</p>
             <h2 className="font-serif text-3xl sm:text-4xl text-ink mb-6">
@@ -116,7 +116,7 @@ export default async function HomePage() {
         </section>
 
         {/* ── Upcoming Events ──────────────────────────────────────── */}
-        <section id="events" className="py-14 sm:py-20 px-4">
+        <section id="events" className="py-20 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="mb-10">
               <p className="section-label mb-2">Don&apos;t miss out</p>
@@ -142,7 +142,7 @@ export default async function HomePage() {
 
         {/* ── Past Highlights ──────────────────────────────────────── */}
         {pastEvents.length > 0 && (
-          <section className="py-14 sm:py-20 px-4 bg-warm-sand">
+          <section className="py-20 px-4 bg-warm-sand">
             <div className="max-w-5xl mx-auto">
               <div className="mb-10">
                 <p className="section-label mb-2">Relive the magic</p>
@@ -177,7 +177,7 @@ export default async function HomePage() {
         )}
 
         {/* ── Instagram CTA ─────────────────────────────────────────── */}
-        <section className="py-14 sm:py-20 px-4">
+        <section className="py-20 px-4">
           <div className="max-w-2xl mx-auto text-center">
             <p className="section-label mb-4">Stay connected</p>
             <h2 className="font-serif text-3xl text-ink mb-4">

@@ -7,7 +7,7 @@ interface FooterProps {
 
 export default function Footer({ settings }: FooterProps) {
   return (
-    <footer className="bg-warm-sand border-t border-warm-stone mt-24">
+    <footer className="bg-warm-sand border-t border-warm-stone mt-12 sm:mt-24">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-8">
           <div>

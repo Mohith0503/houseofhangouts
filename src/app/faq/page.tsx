@@ -59,7 +59,7 @@ export default async function FAQPage() {
 
       <main className="pt-14 pb-20">
         {/* Header */}
-        <section className="py-16 px-4 text-center bg-warm-sand border-b border-warm-stone">
+        <section className="py-10 sm:py-16 px-4 text-center bg-warm-sand border-b border-warm-stone">
           <div className="max-w-2xl mx-auto">
             <p className="section-label mb-3">Everything you need to know</p>
             <h1 className="font-serif text-4xl text-ink mb-4">FAQ & Policies</h1>
@@ -79,7 +79,7 @@ export default async function FAQPage() {
         </section>
 
         {/* FAQs */}
-        <section className="py-16 px-4">
+        <section className="py-10 sm:py-16 px-4">
           <div className="max-w-2xl mx-auto">
             <div className="space-y-6">
               {faqs.map((item, i) => (
@@ -93,7 +93,7 @@ export default async function FAQPage() {
         </section>
 
         {/* Refund Policy */}
-        <section className="py-16 px-4 bg-warm-sand">
+        <section className="py-10 sm:py-16 px-4 bg-warm-sand">
           <div className="max-w-2xl mx-auto">
             <p className="section-label mb-4">Legal</p>
             <h2 className="font-serif text-3xl text-ink mb-6">Refund Policy</h2>

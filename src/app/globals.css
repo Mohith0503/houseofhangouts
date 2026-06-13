@@ -10,6 +10,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 3.5rem; /* keep anchor targets below fixed navbar */
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -27,18 +28,21 @@
   .btn-primary {
     @apply bg-brand text-white px-6 py-3 rounded-full font-sans text-sm font-medium
            tracking-wide transition-all duration-200 hover:bg-brand-dark
-           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
+           touch-manipulation;
   }
 
   .btn-outline {
     @apply border border-brand text-brand px-6 py-3 rounded-full font-sans text-sm
            font-medium tracking-wide transition-all duration-200 hover:bg-brand-50
-           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed;
+           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
+           touch-manipulation;
   }
 
   .btn-ghost {
     @apply text-ink-muted px-4 py-2 rounded-lg font-sans text-sm
-           transition-colors duration-150 hover:bg-warm-sand hover:text-ink;
+           transition-colors duration-150 hover:bg-warm-sand hover:text-ink
+           touch-manipulation;
   }
 
   .input-base {

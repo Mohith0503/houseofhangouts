@@ -46,7 +46,7 @@ async function BookingStatus({ id }: { id: string }) {
   return (
     <div className="max-w-lg mx-auto">
       {/* Status header */}
-      <div className="card p-8 mb-6 text-center">
+      <div className="card p-5 sm:p-8 mb-6 text-center">
         {b.status === 'confirmed' ? (
           <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4">
             <CheckCircle2 className="w-8 h-8 text-green-600" />
@@ -85,7 +85,7 @@ async function BookingStatus({ id }: { id: string }) {
       </div>
 
       {/* Event details */}
-      <div className="card p-6 mb-6">
+      <div className="card p-4 sm:p-6 mb-6">
         <p className="section-label mb-4">Booking Details</p>
         <div className="space-y-2">
           {[
@@ -114,7 +114,7 @@ async function BookingStatus({ id }: { id: string }) {
 
       {/* What's next */}
       {b.status === 'pending_verification' && (
-        <div className="card p-6 mb-6">
+        <div className="card p-4 sm:p-6 mb-6">
           <p className="section-label mb-4">What happens next</p>
           <ol className="space-y-3">
             {[

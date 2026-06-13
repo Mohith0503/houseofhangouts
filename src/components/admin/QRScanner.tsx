@@ -91,7 +91,7 @@ export default function QRScanner() {
   return (
     <div className="max-w-md mx-auto">
       {!scanning && !result && (
-        <div className="card p-8 text-center">
+        <div className="card p-6 sm:p-8 text-center">
           <div className="w-16 h-16 bg-brand-50 rounded-2xl flex items-center justify-center mx-auto mb-4">
             <Camera size={28} className="text-brand" />
           </div>

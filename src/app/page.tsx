@@ -88,7 +88,7 @@ export default async function HomePage() {
         </section>
 
         {/* ── The Concept ───────────────────────────────────────────── */}
-        <section className="py-20 px-4 bg-warm-sand">
+        <section className="py-12 sm:py-20 px-4 bg-warm-sand">
           <div className="max-w-3xl mx-auto text-center">
             <p className="section-label mb-4">The Concept</p>
             <h2 className="font-serif text-3xl sm:text-4xl text-ink mb-6">
@@ -116,7 +116,7 @@ export default async function HomePage() {
         </section>
 
         {/* ── Upcoming Events ──────────────────────────────────────── */}
-        <section id="events" className="py-20 px-4">
+        <section id="events" className="py-12 sm:py-20 px-4">
           <div className="max-w-5xl mx-auto">
             <div className="mb-10">
               <p className="section-label mb-2">Don&apos;t miss out</p>
@@ -142,7 +142,7 @@ export default async function HomePage() {
 
         {/* ── Past Highlights ──────────────────────────────────────── */}
         {pastEvents.length > 0 && (
-          <section className="py-20 px-4 bg-warm-sand">
+          <section className="py-12 sm:py-20 px-4 bg-warm-sand">
             <div className="max-w-5xl mx-auto">
               <div className="mb-10">
                 <p className="section-label mb-2">Relive the magic</p>
@@ -177,7 +177,7 @@ export default async function HomePage() {
         )}
 
         {/* ── Instagram CTA ─────────────────────────────────────────── */}
-        <section className="py-20 px-4">
+        <section className="py-12 sm:py-20 px-4">
           <div className="max-w-2xl mx-auto text-center">
             <p className="section-label mb-4">Stay connected</p>
             <h2 className="font-serif text-3xl text-ink mb-4">

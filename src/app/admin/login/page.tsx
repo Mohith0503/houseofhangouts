@@ -42,7 +42,7 @@ export default function AdminLogin() {
           </p>
         </div>
 
-        <div className="card p-8">
+        <div className="card p-5 sm:p-8">
           <h1 className="font-serif text-xl text-ink mb-6">Sign In</h1>
 
           <form onSubmit={handleSubmit} className="space-y-4">

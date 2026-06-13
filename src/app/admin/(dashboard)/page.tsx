@@ -98,7 +98,7 @@ export default async function AdminDashboard() {
 
       {/* Pending bookings alert */}
       {(pendingBookings?.length ?? 0) > 0 && (
-        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between gap-4">
+        <div className="bg-amber-50 border border-amber-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <AlertCircle size={18} className="text-amber-500 shrink-0" />
             <p className="font-sans text-sm text-amber-800">

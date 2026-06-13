@@ -7,6 +7,7 @@ import Navbar from '@/components/public/Navbar'
 import Footer from '@/components/public/Footer'
 import { EventStatusBadge } from '@/components/ui/Badge'
 import BookingForm from './BookingForm'
+import MobileBookingCTA from './MobileBookingCTA'
 import { createClient } from '@/lib/supabase/server'
 import { formatEventDate, formatEventTime, formatCurrency, spotsLeft, getEmbedUrl } from '@/lib/utils'
 import type { Event, AdminSettings } from '@/types'
@@ -57,7 +58,9 @@ export default async function EventPage({ params }: Props) {
     <>
       <Navbar />
 
-      <main className="pt-14 pb-20">
+      <MobileBookingCTA price={e.price} canBook={canBook} spotsLeft={remaining} />
+
+      <main className="pt-14 pb-32 lg:pb-20">
         <div className="max-w-5xl mx-auto px-4 sm:px-6">
           {/* Back link */}
           <Link
@@ -166,7 +169,7 @@ export default async function EventPage({ params }: Props) {
             </div>
 
             {/* Right: Booking form */}
-            <div className="lg:col-span-2">
+            <div id="booking" className="lg:col-span-2">
               <div className="sticky top-20">
                 <div className="card p-6">
                   {canBook ? (

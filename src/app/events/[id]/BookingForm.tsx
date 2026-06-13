@@ -150,9 +150,9 @@ export default function BookingForm({ event, settings, spotsLeft }: BookingFormP
                 />
               </div>
             )}
-            <div>
+            <div className="w-full">
               {settings?.upi_id && (
-                <div className="bg-white rounded-xl px-4 py-3 border border-warm-stone inline-flex items-center gap-2">
+                <div className="bg-white rounded-xl px-4 py-3 border border-warm-stone flex items-center gap-2">
                   <span className="font-sans text-sm text-ink-muted">UPI ID:</span>
                   <span className="font-sans font-semibold text-ink text-sm">{settings.upi_id}</span>
                   <button

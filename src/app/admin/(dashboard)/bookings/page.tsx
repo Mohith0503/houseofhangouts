@@ -57,20 +57,22 @@ export default async function AdminBookingsPage({ searchParams }: Props) {
       </div>
 
       {/* Filter tabs */}
-      <div className="flex gap-1 bg-warm-sand rounded-xl p-1 w-fit">
-        {statusTabs.map((tab) => (
-          <a
-            key={tab.value}
-            href={tab.value ? `/admin/bookings?status=${tab.value}` : '/admin/bookings'}
-            className={`font-sans text-xs px-3 py-1.5 rounded-lg transition-colors ${
-              (statusFilter ?? '') === tab.value
-                ? 'bg-white text-ink shadow-sm'
-                : 'text-ink-muted hover:text-ink'
-            }`}
-          >
-            {tab.label}
-          </a>
-        ))}
+      <div className="overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div className="flex gap-1 bg-warm-sand rounded-xl p-1 w-fit min-w-max">
+          {statusTabs.map((tab) => (
+            <a
+              key={tab.value}
+              href={tab.value ? `/admin/bookings?status=${tab.value}` : '/admin/bookings'}
+              className={`font-sans text-xs px-3 py-2 rounded-lg transition-colors whitespace-nowrap ${
+                (statusFilter ?? '') === tab.value
+                  ? 'bg-white text-ink shadow-sm'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              {tab.label}
+            </a>
+          ))}
+        </div>
       </div>
 
       {/* Bookings list */}
@@ -92,9 +94,11 @@ export default async function AdminBookingsPage({ searchParams }: Props) {
                   </div>
                 )}
 
-                <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+                <div className="flex flex-col gap-4">
+                  {/* Top row: info + screenshot */}
+                  <div className="flex items-start gap-4">
                   {/* Booking info */}
-                  <div className="flex-1 space-y-1">
+                  <div className="flex-1 space-y-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
                       <p className="font-sans text-sm font-semibold text-ink">
                         {booking.customer_name}
@@ -129,7 +133,7 @@ export default async function AdminBookingsPage({ searchParams }: Props) {
                       href={booking.payment_screenshot_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="relative w-28 h-20 rounded-xl overflow-hidden border border-warm-stone bg-warm-sand shrink-0 hover:opacity-80 transition-opacity"
+                      className="relative w-20 h-16 sm:w-28 sm:h-20 rounded-xl overflow-hidden border border-warm-stone bg-warm-sand shrink-0 hover:opacity-80 transition-opacity"
                     >
                       <Image
                         src={booking.payment_screenshot_url}
@@ -142,6 +146,7 @@ export default async function AdminBookingsPage({ searchParams }: Props) {
                       </span>
                     </a>
                   )}
+                  </div>
 
                   {/* Actions */}
                   {booking.status === 'pending_verification' && (

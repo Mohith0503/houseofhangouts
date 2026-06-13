@@ -151,7 +151,7 @@ export default async function AdminDashboard() {
                         {sold} / {cap} tickets sold
                       </p>
                     </div>
-                    <div className="w-24 shrink-0">
+                    <div className="hidden sm:block w-24 shrink-0">
                       <div className="h-1.5 bg-warm-sand rounded-full overflow-hidden">
                         <div
                           className="h-full bg-brand rounded-full transition-all"
@@ -162,6 +162,7 @@ export default async function AdminDashboard() {
                         {pct}%
                       </p>
                     </div>
+                    <span className="sm:hidden font-sans text-xs text-ink-muted shrink-0">{pct}%</span>
                   </Link>
                 )
               })}

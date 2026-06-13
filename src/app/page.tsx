@@ -41,8 +41,8 @@ export default async function HomePage() {
             <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-brand/5 rounded-full blur-3xl" />
           </div>
 
-          <div className="relative max-w-2xl mx-auto animate-slide-up">
-            <p className="section-label mb-6">Welcome to</p>
+          <div className="relative max-w-2xl mx-auto animate-slide-up py-10 sm:py-0">
+            <p className="section-label mb-4 sm:mb-6">Welcome to</p>
 
             <h1 className="font-telugu text-5xl sm:text-7xl text-ink mb-3 leading-tight">
               చిన్న విరామం
@@ -52,15 +52,15 @@ export default async function HomePage() {
               Chinna Viramam
             </p>
 
-            <div className="flex items-center justify-center gap-3 my-6">
-              <div className="h-px w-12 bg-warm-pebble" />
-              <p className="font-sans text-sm tracking-[3px] text-brand uppercase">
+            <div className="flex items-center justify-center gap-3 my-4 sm:my-6">
+              <div className="h-px w-8 sm:w-12 bg-warm-pebble" />
+              <p className="font-sans text-xs sm:text-sm tracking-[2px] sm:tracking-[3px] text-brand uppercase">
                 Pause · Feel · Connect
               </p>
-              <div className="h-px w-12 bg-warm-pebble" />
+              <div className="h-px w-8 sm:w-12 bg-warm-pebble" />
             </div>
 
-            <p className="font-sans text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mx-auto mb-10">
+            <p className="font-sans text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mx-auto mb-8 sm:mb-10">
               Not a concert. Not a festival. Just a small gathering of music lovers,
               a live band, and 1–2 hours of pure, unfiltered music — at your favourite cafe.
             </p>

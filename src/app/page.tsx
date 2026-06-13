@@ -66,14 +66,14 @@ export default async function HomePage() {
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <a href="#events" className="btn-primary">
+              <a href="#events" className="btn-primary self-center">
                 See Upcoming Events
               </a>
               <a
                 href={(settings as AdminSettings | null)?.instagram_url ?? 'https://www.instagram.com/chinna_viramam'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-outline"
+                className="btn-outline self-center"
               >
                 Follow on Instagram
               </a>

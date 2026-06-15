@@ -4,13 +4,13 @@
 
 @layer base {
   :root {
-    --background: #FAF6EF;
-    --foreground: #1C1C1C;
+    --background: #0d0d0d;
+    --foreground: #f0f0f0;
   }
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 3.5rem; /* keep anchor targets below fixed navbar */
+    scroll-padding-top: 3.5rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
@@ -26,16 +26,16 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-brand text-white px-6 py-3 rounded-full font-sans text-sm font-medium
-           tracking-wide transition-all duration-200 hover:bg-brand-dark
-           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
+    @apply bg-white text-black px-6 py-3 rounded-full font-sans text-sm font-medium
+           tracking-wide transition-all duration-200 hover:bg-brand-lighter
+           active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed
            touch-manipulation;
   }
 
   .btn-outline {
     @apply border border-brand text-brand px-6 py-3 rounded-full font-sans text-sm
-           font-medium tracking-wide transition-all duration-200 hover:bg-brand-50
-           active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed
+           font-medium tracking-wide transition-all duration-200 hover:bg-brand hover:text-black
+           active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed
            touch-manipulation;
   }
 
@@ -46,13 +46,13 @@
   }
 
   .input-base {
-    @apply w-full px-4 py-3 bg-white border border-warm-stone rounded-xl text-ink
-           placeholder:text-ink-faint font-sans text-base sm:text-sm transition-colors duration-150
-           focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/10;
+    @apply w-full px-4 py-3 bg-warm-sand border border-warm-stone rounded-xl text-ink
+           placeholder:text-ink-light font-sans text-base sm:text-sm transition-colors duration-150
+           focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20;
   }
 
   .card {
-    @apply bg-white rounded-2xl border border-warm-stone shadow-sm;
+    @apply bg-warm-sand rounded-2xl border border-warm-stone;
   }
 
   .section-label {
@@ -64,11 +64,6 @@
   }
 }
 
-/* Telugu font */
-.font-telugu {
-  font-family: var(--font-noto-telugu), 'Noto Serif Telugu', serif;
-}
-
 ::-webkit-scrollbar { width: 6px; }
-::-webkit-scrollbar-track { background: #FAF6EF; }
-::-webkit-scrollbar-thumb { background: #D4C4AE; border-radius: 3px; }
+::-webkit-scrollbar-track { background: #0d0d0d; }
+::-webkit-scrollbar-thumb { background: #3a3a3a; border-radius: 3px; }

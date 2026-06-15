@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display, Noto_Serif_Telugu } from 'next/font/google'
+import { Inter, Playfair_Display, Dancing_Script } from 'next/font/google'
 import './globals.css'
 
 const inter = Inter({
@@ -14,32 +14,31 @@ const playfair = Playfair_Display({
   display: 'swap',
 })
 
-const notoTelugu = Noto_Serif_Telugu({
-  subsets: ['telugu'],
-  variable: '--font-noto-telugu',
+const dancingScript = Dancing_Script({
+  subsets: ['latin'],
+  variable: '--font-dancing',
   display: 'swap',
-  weight: ['400', '600', '700'],
 })
 
 export const metadata: Metadata = {
   title: {
-    default: 'Chinna Viramam — Pause. Feel. Connect.',
-    template: '%s | Chinna Viramam',
+    default: 'House of Hangouts — Your Place. Your Vibe.',
+    template: '%s | House of Hangouts',
   },
   description:
-    'Intimate live jam sessions at your favourite cafes. Small crowds, real music, genuine connections.',
-  keywords: ['live music', 'jam session', 'indie music', 'events', 'concerts', 'cafe music'],
+    'Curated experiences for every occasion — jam sessions, celebrations, and gatherings worth remembering.',
+  keywords: ['events', 'hangouts', 'jam session', 'birthday party', 'private events', 'gatherings', 'Hyderabad'],
   openGraph: {
     type: 'website',
-    siteName: 'Chinna Viramam',
-    title: 'Chinna Viramam — Pause. Feel. Connect.',
+    siteName: 'House of Hangouts',
+    title: 'House of Hangouts — Your Place. Your Vibe.',
     description:
-      'Intimate live jam sessions at your favourite cafes. Small crowds, real music, genuine connections.',
+      'Curated experiences for every occasion — jam sessions, celebrations, and gatherings worth remembering.',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Chinna Viramam',
-    description: 'Intimate live jam sessions. Pause. Feel. Connect.',
+    title: 'House of Hangouts',
+    description: 'Your Place. Your Vibe.',
   },
 }
 
@@ -49,7 +48,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${notoTelugu.variable}`}>
+    <html lang="en" className={`${inter.variable} ${playfair.variable} ${dancingScript.variable}`}>
       <body className="antialiased">
         {children}
       </body>

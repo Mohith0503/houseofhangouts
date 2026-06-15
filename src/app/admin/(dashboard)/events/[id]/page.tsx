@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { ExternalLink } from 'lucide-react'
 import EventForm from '@/components/admin/EventForm'
 import { createAdminClient } from '@/lib/supabase/server'
-import type { Event } from '@/types'
+import type { Event, EventCategory } from '@/types'
 import DeleteEventButton from './DeleteEventButton'
 
 interface Props { params: { id: string } }
@@ -12,11 +12,10 @@ export const revalidate = 0
 
 export default async function EditEventPage({ params }: Props) {
   const supabase = createAdminClient()
-  const { data: event, error } = await supabase
-    .from('events')
-    .select('*')
-    .eq('id', params.id)
-    .single()
+  const [{ data: event, error }, { data: categories }] = await Promise.all([
+    supabase.from('events').select('*').eq('id', params.id).single(),
+    supabase.from('event_categories').select('*').order('created_at', { ascending: true }),
+  ])
 
   if (error || !event) notFound()
 
@@ -43,7 +42,7 @@ export default async function EditEventPage({ params }: Props) {
       </div>
 
       <div className="card p-6 sm:p-8">
-        <EventForm event={e} mode="edit" />
+        <EventForm event={e} mode="edit" categories={(categories as EventCategory[]) ?? []} />
       </div>
     </div>
   )

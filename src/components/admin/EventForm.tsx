@@ -9,7 +9,7 @@ import Image from 'next/image'
 import { Upload, X, AlertCircle } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
 import { getEmbedUrl } from '@/lib/utils'
-import type { Event, EventStatus } from '@/types'
+import type { Event, EventCategory, EventStatus } from '@/types'
 
 const schema = z.object({
   title: z.string().min(3, 'Title must be at least 3 characters'),
@@ -20,6 +20,7 @@ const schema = z.object({
   capacity: z.number().min(1).max(200),
   price: z.number().min(0),
   status: z.enum(['upcoming', 'sold_out', 'past', 'cancelled']),
+  category_id: z.string().optional(),
   video_embed_url: z.string().url('Enter a valid URL').or(z.literal('')).optional(),
 })
 
@@ -28,9 +29,10 @@ type FormData = z.infer<typeof schema>
 interface EventFormProps {
   event?: Event
   mode: 'create' | 'edit'
+  categories: EventCategory[]
 }
 
-export default function EventForm({ event, mode }: EventFormProps) {
+export default function EventForm({ event, mode, categories }: EventFormProps) {
   const router = useRouter()
   const [poster, setPoster] = useState<File | null>(null)
   const [posterPreview, setPosterPreview] = useState<string | null>(
@@ -57,12 +59,14 @@ export default function EventForm({ event, mode }: EventFormProps) {
           capacity: event.capacity,
           price: event.price,
           status: event.status,
+          category_id: event.category_id ?? '',
           video_embed_url: event.video_embed_url ?? '',
         }
       : {
           status: 'upcoming',
           price: 0,
           capacity: 100,
+          category_id: '',
           video_embed_url: '',
         },
   })
@@ -93,7 +97,6 @@ export default function EventForm({ event, mode }: EventFormProps) {
     const supabase = createClient()
     let poster_image_url = event?.poster_image_url ?? null
 
-    // Upload poster if changed
     if (poster) {
       const ext = poster.type.split('/')[1] ?? 'jpg'
       const path = `posters/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`
@@ -124,6 +127,7 @@ export default function EventForm({ event, mode }: EventFormProps) {
       price: data.price,
       status: data.status as EventStatus,
       poster_image_url,
+      category_id: data.category_id || null,
       video_embed_url: data.video_embed_url || null,
     }
 
@@ -160,25 +164,25 @@ export default function EventForm({ event, mode }: EventFormProps) {
         </label>
         {posterPreview ? (
           <div className="relative">
-            <div className="relative w-full sm:w-64 aspect-[4/3] rounded-xl overflow-hidden border border-warm-stone bg-warm-sand">
+            <div className="relative w-full sm:w-64 aspect-[4/3] rounded-xl overflow-hidden border border-warm-stone bg-warm-cream">
               <Image src={posterPreview} alt="Poster preview" fill className="object-cover" />
             </div>
             <button
               type="button"
               onClick={() => { setPoster(null); setPosterPreview(null) }}
-              className="absolute top-2 left-2 w-7 h-7 bg-white rounded-full flex items-center justify-center shadow border border-warm-stone"
+              className="absolute top-2 left-2 w-7 h-7 bg-warm-sand rounded-full flex items-center justify-center shadow border border-warm-stone"
             >
               <X size={13} />
             </button>
           </div>
         ) : (
-          <label className="flex items-center justify-center gap-3 border-2 border-dashed border-warm-stone rounded-xl p-6 cursor-pointer hover:border-brand transition-colors bg-warm-cream/50 w-full sm:w-64">
+          <label className="flex items-center justify-center gap-3 border-2 border-dashed border-warm-stone rounded-xl p-6 cursor-pointer hover:border-brand transition-colors bg-warm-sand w-full sm:w-64">
             <Upload size={20} className="text-ink-faint" />
             <span className="font-sans text-sm text-ink-muted">Upload poster</span>
             <input type="file" accept="image/*" className="sr-only" onChange={handlePosterChange} />
           </label>
         )}
-        {posterError && <p className="font-sans text-xs text-red-500 mt-1">{posterError}</p>}
+        {posterError && <p className="font-sans text-xs text-red-400 mt-1">{posterError}</p>}
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -186,7 +190,7 @@ export default function EventForm({ event, mode }: EventFormProps) {
         <div className="sm:col-span-2">
           <label className="block font-sans text-sm font-medium text-ink mb-1.5">Event Title *</label>
           <input {...register('title')} type="text" className="input-base" placeholder="e.g. Sunday Jam at Café XYZ" />
-          {errors.title && <p className="font-sans text-xs text-red-500 mt-1">{errors.title.message}</p>}
+          {errors.title && <p className="font-sans text-xs text-red-400 mt-1">{errors.title.message}</p>}
         </div>
 
         {/* Description */}
@@ -200,25 +204,38 @@ export default function EventForm({ event, mode }: EventFormProps) {
           />
         </div>
 
+        {/* Category */}
+        {categories.length > 0 && (
+          <div className="sm:col-span-2">
+            <label className="block font-sans text-sm font-medium text-ink mb-1.5">Event Category</label>
+            <select {...register('category_id')} className="input-base">
+              <option value="">No category</option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id}>{cat.name}</option>
+              ))}
+            </select>
+          </div>
+        )}
+
         {/* Date */}
         <div>
           <label className="block font-sans text-sm font-medium text-ink mb-1.5">Date *</label>
           <input {...register('date')} type="date" className="input-base" />
-          {errors.date && <p className="font-sans text-xs text-red-500 mt-1">{errors.date.message}</p>}
+          {errors.date && <p className="font-sans text-xs text-red-400 mt-1">{errors.date.message}</p>}
         </div>
 
         {/* Time */}
         <div>
           <label className="block font-sans text-sm font-medium text-ink mb-1.5">Start Time *</label>
           <input {...register('time')} type="time" className="input-base" />
-          {errors.time && <p className="font-sans text-xs text-red-500 mt-1">{errors.time.message}</p>}
+          {errors.time && <p className="font-sans text-xs text-red-400 mt-1">{errors.time.message}</p>}
         </div>
 
         {/* Venue */}
         <div className="sm:col-span-2">
           <label className="block font-sans text-sm font-medium text-ink mb-1.5">Venue *</label>
-          <input {...register('venue')} type="text" className="input-base" placeholder="Café name, address" />
-          {errors.venue && <p className="font-sans text-xs text-red-500 mt-1">{errors.venue.message}</p>}
+          <input {...register('venue')} type="text" className="input-base" placeholder="Venue name, address" />
+          {errors.venue && <p className="font-sans text-xs text-red-400 mt-1">{errors.venue.message}</p>}
         </div>
 
         {/* Capacity */}
@@ -236,7 +253,7 @@ export default function EventForm({ event, mode }: EventFormProps) {
             max={200}
             className="input-base"
           />
-          {errors.capacity && <p className="font-sans text-xs text-red-500 mt-1">{errors.capacity.message}</p>}
+          {errors.capacity && <p className="font-sans text-xs text-red-400 mt-1">{errors.capacity.message}</p>}
         </div>
 
         {/* Price */}
@@ -250,7 +267,7 @@ export default function EventForm({ event, mode }: EventFormProps) {
             className="input-base"
             placeholder="0 for free"
           />
-          {errors.price && <p className="font-sans text-xs text-red-500 mt-1">{errors.price.message}</p>}
+          {errors.price && <p className="font-sans text-xs text-red-400 mt-1">{errors.price.message}</p>}
         </div>
 
         {/* Status */}
@@ -277,10 +294,10 @@ export default function EventForm({ event, mode }: EventFormProps) {
             placeholder="https://youtu.be/... or https://www.instagram.com/reel/..."
           />
           {errors.video_embed_url && (
-            <p className="font-sans text-xs text-red-500 mt-1">{errors.video_embed_url.message}</p>
+            <p className="font-sans text-xs text-red-400 mt-1">{errors.video_embed_url.message}</p>
           )}
           {embedUrl && (
-            <div className="mt-3 relative aspect-video rounded-xl overflow-hidden bg-ink w-full sm:w-80">
+            <div className="mt-3 relative aspect-video rounded-xl overflow-hidden bg-black w-full sm:w-80">
               <iframe
                 src={embedUrl}
                 className="absolute inset-0 w-full h-full"
@@ -293,9 +310,9 @@ export default function EventForm({ event, mode }: EventFormProps) {
       </div>
 
       {apiError && (
-        <div className="bg-red-50 border border-red-200 rounded-xl p-4 flex items-start gap-2">
-          <AlertCircle size={15} className="text-red-500 shrink-0 mt-0.5" />
-          <p className="font-sans text-sm text-red-700">{apiError}</p>
+        <div className="bg-red-950 border border-red-800 rounded-xl p-4 flex items-start gap-2">
+          <AlertCircle size={15} className="text-red-400 shrink-0 mt-0.5" />
+          <p className="font-sans text-sm text-red-300">{apiError}</p>
         </div>
       )}
 

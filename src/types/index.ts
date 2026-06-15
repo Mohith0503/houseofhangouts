@@ -1,6 +1,12 @@
 export type EventStatus = 'upcoming' | 'sold_out' | 'past' | 'cancelled'
 export type BookingStatus = 'pending_verification' | 'confirmed' | 'rejected'
 
+export interface EventCategory {
+  id: string
+  name: string
+  created_at: string
+}
+
 export interface Event {
   id: string
   title: string
@@ -14,6 +20,8 @@ export interface Event {
   status: EventStatus
   poster_image_url: string | null
   video_embed_url: string | null
+  category_id: string | null
+  category?: EventCategory
   created_at: string
   updated_at: string
 }
@@ -51,16 +59,14 @@ export interface AdminSettings {
   updated_at: string
 }
 
-// QR code payload encoded inside each ticket QR
 export interface QRPayload {
   bookingId: string
   eventId: string
   customerName: string
   numTickets: number
-  v: 1  // schema version
+  v: 1
 }
 
-// Form types
 export interface BookingFormData {
   customer_name: string
   phone: string
@@ -80,6 +86,7 @@ export interface EventFormData {
   price: number
   status: EventStatus
   video_embed_url: string
+  category_id: string | null
   poster_image?: File
 }
 

@@ -16,9 +16,9 @@ export default function EventCard({ event }: EventCardProps) {
 
   return (
     <Link href={`/events/${event.id}`} className="group block">
-      <article className="card overflow-hidden transition-all duration-300 hover:shadow-md hover:-translate-y-0.5">
-        {/* Poster image */}
-        <div className="relative aspect-[4/3] bg-warm-sand overflow-hidden">
+      <article className="card overflow-hidden transition-all duration-300 hover:border-warm-pebble hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/30">
+        {/* Poster */}
+        <div className="relative aspect-[4/3] bg-warm-cream overflow-hidden">
           {event.poster_image_url ? (
             <Image
               src={event.poster_image_url}
@@ -29,23 +29,28 @@ export default function EventCard({ event }: EventCardProps) {
             />
           ) : (
             <div className="absolute inset-0 flex items-center justify-center">
-              <span className="font-telugu text-2xl text-ink-faint">చిన్న విరామం</span>
+              <span className="font-display text-2xl text-ink-faint">HOH</span>
             </div>
           )}
-          {/* Status overlay for sold out / past */}
           {(isSoldOut || isPast) && (
-            <div className="absolute inset-0 bg-ink/30 flex items-center justify-center">
-              <span className="bg-ink text-white font-sans text-xs font-medium px-3 py-1 rounded-full uppercase tracking-widest">
+            <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+              <span className="bg-white text-black font-sans text-xs font-medium px-3 py-1 rounded-full uppercase tracking-widest">
                 {isPast ? 'Past Event' : 'Sold Out'}
               </span>
             </div>
           )}
-          {/* Price badge */}
           <div className="absolute top-3 right-3">
-            <span className="bg-white/95 backdrop-blur-sm text-ink font-sans text-xs font-semibold px-2.5 py-1 rounded-full shadow-sm">
+            <span className="bg-black/80 backdrop-blur-sm text-white font-sans text-xs font-semibold px-2.5 py-1 rounded-full">
               {event.price === 0 ? 'Free' : formatCurrency(event.price)}
             </span>
           </div>
+          {event.category && (
+            <div className="absolute top-3 left-3">
+              <span className="bg-black/80 backdrop-blur-sm text-brand font-sans text-xs px-2.5 py-1 rounded-full">
+                {event.category.name}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Content */}
@@ -71,7 +76,7 @@ export default function EventCard({ event }: EventCardProps) {
             <div className="flex items-center gap-2">
               <Users size={13} className={isSoldOut ? 'text-red-400' : remaining <= 20 ? 'text-amber-500' : 'text-ink-faint'} />
               <span className={`font-sans text-xs font-medium ${
-                isSoldOut ? 'text-red-500' : remaining <= 20 ? 'text-amber-600' : 'text-ink-light'
+                isSoldOut ? 'text-red-400' : remaining <= 20 ? 'text-amber-500' : 'text-ink-light'
               }`}>
                 {isSoldOut
                   ? 'Sold out'

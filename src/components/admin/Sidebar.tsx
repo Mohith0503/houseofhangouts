@@ -58,7 +58,7 @@ export default function AdminSidebar() {
               className={cn(
                 'flex items-center gap-3 px-3 py-2.5 rounded-xl font-sans text-sm transition-colors',
                 active
-                  ? 'bg-white text-black'
+                  ? 'bg-black text-white'
                   : 'text-ink-muted hover:bg-warm-sand hover:text-ink'
               )}
             >
@@ -73,7 +73,7 @@ export default function AdminSidebar() {
       <div className="px-2 py-4 border-t border-warm-stone">
         <button
           onClick={handleLogout}
-          className="flex items-center gap-3 px-3 py-2.5 w-full rounded-xl font-sans text-sm text-ink-muted hover:bg-red-950 hover:text-red-400 transition-colors"
+          className="flex items-center gap-3 px-3 py-2.5 w-full rounded-xl font-sans text-sm text-ink-muted hover:bg-red-50 hover:text-red-600 transition-colors"
         >
           <LogOut size={17} />
           Sign Out

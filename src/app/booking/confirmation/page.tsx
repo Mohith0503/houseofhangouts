@@ -123,7 +123,7 @@ async function BookingStatus({ id }: { id: string }) {
               { n: '3', text: 'Arrive 15 minutes early and show the QR code at the venue entrance.' },
             ].map((step) => (
               <li key={step.n} className="flex items-start gap-3">
-                <span className="w-5 h-5 rounded-full bg-brand text-white font-sans text-xs flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-5 h-5 rounded-full bg-black text-white font-sans text-xs flex items-center justify-center shrink-0 mt-0.5">
                   {step.n}
                 </span>
                 <p className="font-sans text-sm text-ink-muted leading-relaxed">{step.text}</p>

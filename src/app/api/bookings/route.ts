@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Missing required fields' }, { status: 400 })
     }
 
-    if (!/^[6-9]\d{9}$/.test(phone)) {
+    if (!/^\d{10}$/.test(phone)) {
       return NextResponse.json({ error: 'Invalid phone number' }, { status: 400 })
     }
 

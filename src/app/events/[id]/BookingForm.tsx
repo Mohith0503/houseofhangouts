@@ -13,7 +13,7 @@ const schema = z.object({
   customer_name: z.string().min(2, 'Name must be at least 2 characters'),
   phone: z
     .string()
-    .regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit Indian mobile number'),
+    .regex(/^\d{10}$/, 'Enter a valid 10-digit mobile number'),
   email: z.string().email('Enter a valid email address'),
   num_tickets: z.number().min(1).max(10),
   utr_reference: z
@@ -99,6 +99,11 @@ export default function BookingForm({ event, settings, spotsLeft }: BookingFormP
       }
 
       setSuccess(json.bookingId)
+
+      // WhatsApp Redirect
+      const text = `Hi, I am confirming my booking. Name: ${data.customer_name}, Mobile: ${data.phone}, Email: ${data.email}, UTR: ${data.utr_reference}. I will attach my payment screenshot below.`
+      const whatsappUrl = `https://wa.me/YOUR_PHONE_NUMBER?text=${encodeURIComponent(text)}`
+      window.location.href = whatsappUrl
     } catch {
       setApiError('Network error. Please check your connection and try again.')
     } finally {

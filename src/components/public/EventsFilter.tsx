@@ -17,31 +17,56 @@ export default function EventsFilter({ events, categories }: EventsFilterProps) 
   return (
     <div>
       {categories.length > 0 && (
-        <div className="flex flex-wrap gap-2 mb-8">
-          <button
-            onClick={() => setSelected(null)}
-            className={`px-4 py-1.5 rounded-full font-sans text-sm transition-all duration-200 ${
-              selected === null
-                ? 'bg-white text-black'
-                : 'border border-warm-stone text-ink-muted hover:border-brand hover:text-ink'
-            }`}
-          >
-            All
-          </button>
-          {categories.map((cat) => (
+        <>
+          {/* Desktop: horizontal pills */}
+          <div className="hidden lg:flex flex-wrap gap-2 mb-8">
             <button
-              key={cat.id}
-              onClick={() => setSelected(cat.id)}
+              onClick={() => setSelected(null)}
               className={`px-4 py-1.5 rounded-full font-sans text-sm transition-all duration-200 ${
-                selected === cat.id
+                selected === null
                   ? 'bg-white text-black'
                   : 'border border-warm-stone text-ink-muted hover:border-brand hover:text-ink'
               }`}
             >
-              {cat.name}
+              All
             </button>
-          ))}
-        </div>
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setSelected(cat.id)}
+                className={`px-4 py-1.5 rounded-full font-sans text-sm transition-all duration-200 ${
+                  selected === cat.id
+                    ? 'bg-white text-black'
+                    : 'border border-warm-stone text-ink-muted hover:border-brand hover:text-ink'
+                }`}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+
+          {/* Mobile & Tablet: styled dropdown */}
+          <div className="lg:hidden mb-6">
+            <label htmlFor="category-select" className="sr-only">
+              Select Category
+            </label>
+            <select
+              id="category-select"
+              value={selected ?? ''}
+              onChange={(e) => setSelected(e.target.value || null)}
+              className="w-full px-4 py-3 bg-warm-sand border border-warm-stone rounded-xl text-ink font-sans text-sm transition-colors duration-150 focus:outline-none focus:border-brand focus:ring-1 focus:ring-brand/20 cursor-pointer"
+            >
+              <option value="" className="bg-warm-sand text-ink">
+                All Categories
+              </option>
+              {categories.map((cat) => (
+                <option key={cat.id} value={cat.id} className="bg-warm-sand text-ink">
+                  {cat.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        </>
       )}
 
       {filtered.length === 0 ? (

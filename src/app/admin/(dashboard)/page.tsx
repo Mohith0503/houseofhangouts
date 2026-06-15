@@ -26,8 +26,7 @@ export default async function AdminDashboard() {
       .from('bookings')
       .select('id, amount, num_tickets, event_id, events(title, date)')
       .eq('status', 'confirmed')
-      .order('created_at', { ascending: false })
-      .limit(5),
+      .order('created_at', { ascending: false }),
   ])
 
   const totalRevenue = (confirmedBookings ?? []).reduce(

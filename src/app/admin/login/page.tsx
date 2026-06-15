@@ -36,7 +36,7 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-warm-cream flex items-center justify-center px-4">
       <div className="w-full max-w-sm">
         <div className="text-center mb-8">
-          <p className="font-telugu text-3xl text-ink mb-1">చిన్న విరామం</p>
+          <p className="font-display text-4xl text-ink leading-none mb-1">House of Hangouts</p>
           <p className="font-sans text-xs text-ink-muted uppercase tracking-[3px]">
             Admin Portal
           </p>
@@ -99,7 +99,7 @@ export default function AdminLogin() {
         </div>
 
         <p className="text-center font-sans text-xs text-ink-faint mt-6">
-          Chinna Viramam · Admin Only
+          House of Hangouts · Admin Only
         </p>
       </div>
     </div>

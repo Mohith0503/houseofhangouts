@@ -11,11 +11,11 @@ export default function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-warm-cream/90 backdrop-blur-md border-b border-warm-stone/50">
       <nav className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
         <Link href="/" className="flex flex-col leading-none group">
-          <span className="font-telugu text-base text-ink group-hover:text-brand transition-colors">
-            చిన్న విరామం
+          <span className="font-display text-xl text-ink group-hover:text-brand transition-colors">
+            House of Hangouts
           </span>
-          <span className="font-sans text-[10px] tracking-[2px] text-ink-muted uppercase">
-            Chinna Viramam
+          <span className="font-sans text-[9px] tracking-[3px] text-ink-muted uppercase">
+            HOH
           </span>
         </Link>
 
@@ -24,7 +24,7 @@ export default function Navbar() {
           <NavLink href="/#events">Events</NavLink>
           <NavLink href="/faq">FAQ</NavLink>
           <a
-            href="https://www.instagram.com/chinna_viramam"
+            href="https://www.instagram.com/houseofhangouts"
             target="_blank"
             rel="noopener noreferrer"
             className="font-sans text-sm text-ink-muted hover:text-brand transition-colors"
@@ -33,7 +33,7 @@ export default function Navbar() {
           </a>
         </div>
 
-        {/* Mobile menu toggle */}
+        {/* Mobile toggle */}
         <button
           className="sm:hidden text-ink-muted hover:text-ink transition-colors"
           onClick={() => setOpen((o) => !o)}
@@ -50,7 +50,7 @@ export default function Navbar() {
             <NavLink href="/#events" onClick={() => setOpen(false)}>Events</NavLink>
             <NavLink href="/faq" onClick={() => setOpen(false)}>FAQ</NavLink>
             <a
-              href="https://www.instagram.com/chinna_viramam"
+              href="https://www.instagram.com/houseofhangouts"
               target="_blank"
               rel="noopener noreferrer"
               className="font-sans text-sm text-ink-muted"

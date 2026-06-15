@@ -6,7 +6,7 @@ import type { AdminSettings } from '@/types'
 
 export const metadata: Metadata = {
   title: 'FAQ & Refund Policy',
-  description: 'Frequently asked questions about Chinna Viramam events, bookings, and our refund policy.',
+  description: 'Frequently asked questions about House of Hangouts events, bookings, and our refund policy.',
 }
 
 const faqs = [
@@ -35,12 +35,12 @@ const faqs = [
     a: 'Just yourself and your QR code ticket (on your phone or printed). Some venues may require a valid ID.',
   },
   {
-    q: 'Is food/drinks included?',
-    a: 'No, the ticket covers the music session only. You\'re welcome to order from the cafe\'s menu.',
+    q: 'What types of events does House of Hangouts host?',
+    a: 'We host a wide range of curated experiences — live jam sessions, birthday parties, family gatherings, corporate events, private parties, anniversaries, and more. Check our events page for what\'s coming up.',
   },
   {
     q: 'Are events suitable for children?',
-    a: 'Our events are generally all-ages unless stated otherwise on the event page. Children under 12 must be accompanied by a parent.',
+    a: 'It depends on the event type. Each event page will mention if there are age restrictions. Children must be accompanied by a parent or guardian.',
   },
   {
     q: 'What happens if my payment is rejected?',
@@ -62,11 +62,11 @@ export default async function FAQPage() {
         <section className="py-10 sm:py-16 px-4 text-center bg-warm-sand border-b border-warm-stone">
           <div className="max-w-2xl mx-auto">
             <p className="section-label mb-3">Everything you need to know</p>
-            <h1 className="font-serif text-4xl text-ink mb-4">FAQ & Policies</h1>
+            <h1 className="font-serif text-4xl text-ink mb-4">FAQ &amp; Policies</h1>
             <p className="font-sans text-base text-ink-muted">
               Can&apos;t find your answer? Reach us on{' '}
               <a
-                href="https://www.instagram.com/chinna_viramam"
+                href={s?.instagram_url ?? 'https://www.instagram.com/houseofhangouts'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-brand hover:underline"
@@ -97,7 +97,7 @@ export default async function FAQPage() {
           <div className="max-w-2xl mx-auto">
             <p className="section-label mb-4">Legal</p>
             <h2 className="font-serif text-3xl text-ink mb-6">Refund Policy</h2>
-            <div className="bg-warm-cream rounded-2xl border border-warm-stone p-6">
+            <div className="card p-6">
               <p className="font-sans text-sm text-ink-muted leading-relaxed whitespace-pre-line">
                 {s?.refund_policy_text ||
                   `All sales are final. In case of event cancellation, a full refund will be issued within 7 business days to the original payment method.\n\nIf you are unable to attend a confirmed event, please contact us at least 48 hours in advance on Instagram. We may offer a credit towards a future event at our discretion.\n\nNo refunds will be issued for no-shows.`}

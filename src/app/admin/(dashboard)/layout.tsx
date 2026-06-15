@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
 import AdminSidebar from '@/components/admin/Sidebar'
 
-export const metadata = { title: 'Admin | Chinna Viramam', robots: 'noindex' }
+export const metadata = { title: 'Admin | House of Hangouts', robots: 'noindex' }
 
 export default async function AdminLayout({
   children,

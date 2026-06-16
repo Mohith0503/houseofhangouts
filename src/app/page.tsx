@@ -49,25 +49,25 @@ export default async function HomePage() {
           </div>
 
           <div className="relative max-w-3xl mx-auto animate-slide-up py-20 sm:py-0">
-            <p className="font-sans text-[9px] sm:text-[10px] text-ink-muted uppercase tracking-[6px] sm:tracking-[8px] mb-8">
+            <p className="font-sans text-[11px] sm:text-[13px] text-ink-muted uppercase tracking-[7px] sm:tracking-[10px] mb-8">
               Welcome to
             </p>
 
-            <h1 className="font-display text-5xl sm:text-6xl lg:text-7xl text-ink leading-[0.85] mb-5">
+            <h1 className="font-display text-6xl sm:text-7xl lg:text-[5.6rem] text-ink leading-[0.85] mb-5">
               House of
             </h1>
 
-            <div className="flex items-center gap-3 max-w-[200px] mx-auto mb-5">
+            <div className="flex items-center gap-3 max-w-[250px] mx-auto mb-5">
               <div className="flex-1 h-px bg-warm-pebble" />
-              <span className="text-ink-muted text-xs">✦</span>
+              <span className="text-ink-muted text-sm">✦</span>
               <div className="flex-1 h-px bg-warm-pebble" />
             </div>
 
-            <p className="font-hangouts text-sm sm:text-base tracking-[10px] sm:tracking-[14px] text-ink uppercase mb-12">
+            <p className="font-hangouts text-base sm:text-xl tracking-[12px] sm:tracking-[17px] text-ink uppercase mb-12">
               Hangouts
             </p>
 
-            <p className="font-sans text-base sm:text-lg text-ink-muted leading-relaxed max-w-md mx-auto mb-12 italic">
+            <p className="font-sans text-lg sm:text-xl text-ink-muted leading-relaxed max-w-lg mx-auto mb-12 italic">
               Curated experiences for every occasion — jam sessions,
               celebrations, and gatherings worth remembering.
             </p>

@@ -43,7 +43,7 @@ export default async function HomePage() {
         <section className="relative min-h-screen flex flex-col items-center justify-center px-4 text-center overflow-hidden">
           {/* Ghost HOH watermark */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-            <span className="font-display text-[55vw] text-black/[0.06] leading-none">
+            <span className="font-display text-[38vw] text-black/[0.06] leading-none">
               HOH
             </span>
           </div>
@@ -53,7 +53,7 @@ export default async function HomePage() {
               Welcome to
             </p>
 
-            <h1 className="font-display text-8xl sm:text-9xl lg:text-[10rem] text-ink leading-[0.85] mb-5">
+            <h1 className="font-display text-6xl sm:text-7xl lg:text-8xl text-ink leading-[0.85] mb-5">
               House of
             </h1>
 

@@ -43,7 +43,7 @@ export default async function HomePage() {
         <section className="relative min-h-screen flex flex-col items-center justify-center px-4 text-center overflow-hidden">
           {/* Ghost HOH watermark */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden">
-            <span className="font-sans font-black text-[45vw] text-black/[0.04] leading-none tracking-tighter">
+            <span className="font-display text-[55vw] text-black/[0.06] leading-none">
               HOH
             </span>
           </div>

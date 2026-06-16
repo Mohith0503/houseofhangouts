@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display, Great_Vibes } from 'next/font/google'
+import { Inter, Playfair_Display } from 'next/font/google'
+import localFont from 'next/font/local'
 import './globals.css'
 
 const inter = Inter({
@@ -14,10 +15,21 @@ const playfair = Playfair_Display({
   display: 'swap',
 })
 
-const greatVibes = Great_Vibes({
-  subsets: ['latin'],
-  weight: '400',
+const feelingPassionate = localFont({
+  src: '../../public/fonts/Feeling Passionate Personal Use Only.ttf',
   variable: '--font-dancing',
+  display: 'swap',
+})
+
+const hangyaboly = localFont({
+  src: '../../public/fonts/Hangyaboly.ttf',
+  variable: '--font-hangyaboly',
+  display: 'swap',
+})
+
+const angellaWhite = localFont({
+  src: '../../public/fonts/Angella White Personal Use Only.ttf',
+  variable: '--font-angella',
   display: 'swap',
 })
 
@@ -49,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable} ${greatVibes.variable}`}>
+    <html lang="en" className={`${inter.variable} ${playfair.variable} ${feelingPassionate.variable} ${hangyaboly.variable} ${angellaWhite.variable}`}>
       <body className="antialiased">
         {children}
       </body>

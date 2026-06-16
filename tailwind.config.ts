@@ -42,6 +42,8 @@ const config: Config = {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         serif: ['var(--font-playfair)', 'Georgia', 'serif'],
         display: ['var(--font-dancing)', 'cursive'],
+        hangouts: ['var(--font-hangyaboly)', 'sans-serif'],
+        angella: ['var(--font-angella)', 'cursive'],
       },
       borderRadius: {
         '4xl': '2rem',

@@ -57,11 +57,10 @@ export default async function HomePage() {
             </h1>
 
             <div className="my-3">
-              <div className="h-px bg-warm-pebble mx-auto max-w-xs mb-3" />
-              <p className="font-sans text-xs sm:text-sm tracking-[6px] sm:tracking-[8px] text-ink-muted uppercase">
-                = Hangouts =
+              <p className="font-angella text-2xl text-ink-muted leading-none mb-2">——————————</p>
+              <p className="font-hangouts text-sm sm:text-base tracking-[6px] sm:tracking-[8px] text-ink uppercase">
+                - Hangouts -
               </p>
-              <div className="h-px bg-warm-pebble mx-auto max-w-xs mt-3" />
             </div>
 
             <p className="font-sans text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl mx-auto mb-10 mt-8">

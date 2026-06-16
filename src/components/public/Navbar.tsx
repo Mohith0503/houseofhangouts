@@ -8,32 +8,30 @@ export default function Navbar() {
   const [open, setOpen] = useState(false)
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-warm-cream/90 backdrop-blur-md border-b border-warm-stone/50">
-      <nav className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/85 backdrop-blur-md border-b border-warm-stone/50">
+      <nav className="max-w-5xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
         <Link href="/" className="flex flex-col leading-none group">
-          <span className="font-display text-xl text-ink group-hover:text-brand transition-colors">
+          <span className="font-display text-2xl text-ink leading-none group-hover:opacity-75 transition-opacity">
             House of Hangouts
           </span>
-          <span className="font-sans text-[9px] tracking-[3px] text-ink-muted uppercase">
-            HOH
+          <span className="font-sans text-[8px] tracking-[4px] text-ink-muted uppercase mt-0.5">
+            Your Place. Your Vibe.
           </span>
         </Link>
 
-        {/* Desktop nav */}
-        <div className="hidden sm:flex items-center gap-6">
+        <div className="hidden sm:flex items-center gap-8">
           <NavLink href="/#events">Events</NavLink>
           <NavLink href="/faq">FAQ</NavLink>
           <a
             href="https://www.instagram.com/houseofhangouts"
             target="_blank"
             rel="noopener noreferrer"
-            className="font-sans text-sm text-ink-muted hover:text-brand transition-colors"
+            className="font-sans text-[11px] uppercase tracking-[2px] text-ink-muted hover:text-ink transition-colors"
           >
             Instagram ↗
           </a>
         </div>
 
-        {/* Mobile toggle */}
         <button
           className="sm:hidden text-ink-muted hover:text-ink transition-colors"
           onClick={() => setOpen((o) => !o)}
@@ -43,17 +41,16 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile drawer */}
       {open && (
-        <div className="sm:hidden bg-warm-cream border-b border-warm-stone px-6 pb-4 animate-fade-in">
-          <div className="flex flex-col gap-4 pt-2">
+        <div className="sm:hidden bg-white border-b border-warm-stone px-6 pb-6 pt-4 animate-fade-in">
+          <div className="flex flex-col gap-5">
             <NavLink href="/#events" onClick={() => setOpen(false)}>Events</NavLink>
             <NavLink href="/faq" onClick={() => setOpen(false)}>FAQ</NavLink>
             <a
               href="https://www.instagram.com/houseofhangouts"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-sans text-sm text-ink-muted"
+              className="font-sans text-[11px] uppercase tracking-[2px] text-ink-muted"
             >
               Instagram ↗
             </a>
@@ -64,20 +61,12 @@ export default function Navbar() {
   )
 }
 
-function NavLink({
-  href,
-  children,
-  onClick,
-}: {
-  href: string
-  children: React.ReactNode
-  onClick?: () => void
-}) {
+function NavLink({ href, children, onClick }: { href: string; children: React.ReactNode; onClick?: () => void }) {
   return (
     <Link
       href={href}
       onClick={onClick}
-      className="font-sans text-sm text-ink-muted hover:text-ink transition-colors"
+      className="font-sans text-[11px] uppercase tracking-[2px] text-ink-muted hover:text-ink transition-colors"
     >
       {children}
     </Link>

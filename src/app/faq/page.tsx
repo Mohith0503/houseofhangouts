@@ -16,11 +16,11 @@ const faqs = [
   },
   {
     q: 'How long does verification take?',
-    a: 'We typically verify payments within 2–6 hours during the day. You\'ll receive your ticket QR code via email as soon as it\'s confirmed.',
+    a: "We typically verify payments within 2–6 hours during the day. You'll receive your ticket QR code via email as soon as it's confirmed.",
   },
   {
-    q: 'What if I don\'t receive my email ticket?',
-    a: 'Check your spam/promotions folder first. If it\'s not there, DM us on Instagram with your booking ID and we\'ll sort it out.',
+    q: "What if I don't receive my email ticket?",
+    a: "Check your spam/promotions folder first. If it's not there, DM us on Instagram with your booking ID and we'll sort it out.",
   },
   {
     q: 'Can I transfer my ticket to someone else?',
@@ -36,7 +36,7 @@ const faqs = [
   },
   {
     q: 'What types of events does House of Hangouts host?',
-    a: 'We host a wide range of curated experiences — live jam sessions, birthday parties, family gatherings, corporate events, private parties, anniversaries, and more. Check our events page for what\'s coming up.',
+    a: "We host a wide range of curated experiences — live jam sessions, birthday parties, family gatherings, corporate events, private parties, anniversaries, and more. Check our events page for what's coming up.",
   },
   {
     q: 'Are events suitable for children?',
@@ -44,7 +44,7 @@ const faqs = [
   },
   {
     q: 'What happens if my payment is rejected?',
-    a: 'You\'ll receive an email with the reason. Common reasons include: unreadable screenshot, UTR mismatch, or duplicate reference. Contact us on Instagram to resolve it.',
+    a: "You'll receive an email with the reason. Common reasons include: unreadable screenshot, UTR mismatch, or duplicate reference. Contact us on Instagram to resolve it.",
   },
 ]
 
@@ -57,19 +57,24 @@ export default async function FAQPage() {
     <>
       <Navbar />
 
-      <main className="pt-14 pb-20">
+      <main className="pt-16 pb-20">
         {/* Header */}
-        <section className="py-10 sm:py-16 px-4 text-center bg-warm-sand border-b border-warm-stone">
+        <section className="py-20 sm:py-28 px-4 text-center">
           <div className="max-w-2xl mx-auto">
-            <p className="section-label mb-3">Everything you need to know</p>
-            <h1 className="font-serif text-4xl text-ink mb-4">FAQ &amp; Policies</h1>
+            <p className="font-angella text-4xl text-ink-muted/40 leading-none mb-2">answers &amp; policies</p>
+            <h1 className="font-display text-7xl sm:text-8xl text-ink leading-[0.9] mb-5">FAQ</h1>
+            <div className="flex items-center gap-3 max-w-[180px] mx-auto mb-5">
+              <div className="flex-1 h-px bg-warm-pebble" />
+              <span className="text-ink-muted text-xs">✦</span>
+              <div className="flex-1 h-px bg-warm-pebble" />
+            </div>
             <p className="font-sans text-base text-ink-muted">
               Can&apos;t find your answer? Reach us on{' '}
               <a
                 href={s?.instagram_url ?? 'https://www.instagram.com/houseofhangouts'}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-brand hover:underline"
+                className="text-ink underline underline-offset-2 hover:text-ink-muted transition-colors"
               >
                 Instagram
               </a>
@@ -79,25 +84,30 @@ export default async function FAQPage() {
         </section>
 
         {/* FAQs */}
-        <section className="py-10 sm:py-16 px-4">
-          <div className="max-w-2xl mx-auto">
-            <div className="space-y-6">
-              {faqs.map((item, i) => (
-                <div key={i} className="card p-6">
-                  <h3 className="font-serif text-lg text-ink mb-3">{item.q}</h3>
-                  <p className="font-sans text-sm text-ink-muted leading-relaxed">{item.a}</p>
+        <section className="pb-16 px-4">
+          <div className="max-w-2xl mx-auto divide-y divide-warm-stone">
+            {faqs.map((item, i) => (
+              <div key={i} className="py-8">
+                <div className="flex items-start gap-6">
+                  <span className="font-sans text-xs text-ink-faint tabular-nums mt-1 shrink-0">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <div>
+                    <h3 className="font-serif text-xl text-ink mb-2">{item.q}</h3>
+                    <p className="font-sans text-sm text-ink-muted leading-relaxed">{item.a}</p>
+                  </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </section>
 
         {/* Refund Policy */}
-        <section className="py-10 sm:py-16 px-4 bg-warm-sand">
+        <section className="py-16 px-4 bg-warm-sand">
           <div className="max-w-2xl mx-auto">
-            <p className="section-label mb-4">Legal</p>
-            <h2 className="font-serif text-3xl text-ink mb-6">Refund Policy</h2>
-            <div className="card p-6">
+            <p className="section-label mb-3">Legal</p>
+            <h2 className="font-serif text-4xl text-ink mb-8">Refund Policy</h2>
+            <div className="card p-7">
               <p className="font-sans text-sm text-ink-muted leading-relaxed whitespace-pre-line">
                 {s?.refund_policy_text ||
                   `All sales are final. In case of event cancellation, a full refund will be issued within 7 business days to the original payment method.\n\nIf you are unable to attend a confirmed event, please contact us at least 48 hours in advance on Instagram. We may offer a credit towards a future event at our discretion.\n\nNo refunds will be issued for no-shows.`}

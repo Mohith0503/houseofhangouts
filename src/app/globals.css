@@ -10,7 +10,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 3.5rem;
+    scroll-padding-top: 4rem;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     background: linear-gradient(135deg, #e0e0e0 0%, #f5f5f5 40%, #ffffff 100%);
@@ -29,14 +29,14 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-black text-white px-6 py-3 rounded-full font-sans text-sm font-medium
+    @apply bg-black text-white px-7 py-3 rounded-full font-sans text-sm font-medium
            tracking-wide transition-all duration-200 hover:bg-neutral-800
            active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed
            touch-manipulation;
   }
 
   .btn-outline {
-    @apply border border-black text-black px-6 py-3 rounded-full font-sans text-sm
+    @apply border border-black text-black px-7 py-3 rounded-full font-sans text-sm
            font-medium tracking-wide transition-all duration-200 hover:bg-black hover:text-white
            active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed
            touch-manipulation;
@@ -51,19 +51,19 @@
   .input-base {
     @apply w-full px-4 py-3 bg-white border border-warm-stone rounded-xl text-ink
            placeholder:text-ink-light font-sans text-base sm:text-sm transition-colors duration-150
-           focus:outline-none focus:border-brand focus:ring-2 focus:ring-brand/20;
+           focus:outline-none focus:border-ink focus:ring-2 focus:ring-black/10;
   }
 
   .card {
-    @apply bg-white rounded-2xl border border-warm-stone;
+    @apply bg-white rounded-2xl border border-warm-stone shadow-sm;
   }
 
   .section-label {
-    @apply text-xs font-sans uppercase tracking-[3px] text-ink-muted;
+    @apply text-[10px] font-sans uppercase tracking-[4px] text-ink-muted;
   }
 
   .spinner {
-    @apply animate-spin rounded-full border-2 border-warm-stone border-t-ink-muted;
+    @apply animate-spin rounded-full border-2 border-warm-stone border-t-ink;
   }
 }
 

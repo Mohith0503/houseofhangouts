@@ -136,7 +136,7 @@ async function BookingStatus({ id }: { id: string }) {
       {/* CTAs */}
       <div className="flex flex-col sm:flex-row gap-3">
         <a
-          href="https://www.instagram.com/chinna_viramam"
+          href="https://www.instagram.com/houseofhangouts"
           target="_blank"
           rel="noopener noreferrer"
           className="btn-outline flex items-center justify-center gap-2 flex-1"
@@ -173,8 +173,8 @@ export default function ConfirmationPage({
       <main className="pt-14 pb-20 px-4">
         <div className="max-w-5xl mx-auto">
           <div className="mt-10 mb-8 text-center">
-            <p className="font-telugu text-2xl text-ink mb-1">చిన్న విరామం</p>
-            <p className="section-label">Booking Status</p>
+            <p className="font-display text-5xl text-ink leading-none mb-2">House of Hangouts</p>
+            <p className="font-hangouts text-[10px] tracking-[6px] text-ink-muted uppercase">Booking Status</p>
           </div>
 
           {searchParams.id ? (

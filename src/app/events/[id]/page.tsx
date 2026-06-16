@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: event.title,
-    description: event.description ?? `Book your tickets for ${event.title} by Chinna Viramam`,
+    description: event.description ?? `Book your tickets for ${event.title} by House of Hangouts`,
     openGraph: {
-      title: `${event.title} | Chinna Viramam`,
+      title: `${event.title} | House of Hangouts`,
       description: event.description ?? '',
       images: event.poster_image_url ? [{ url: event.poster_image_url }] : [],
     },
@@ -135,9 +135,9 @@ export default async function EventPage({ params }: Props) {
               </div>
 
               {/* Price */}
-              <div className="inline-flex items-baseline gap-1.5 bg-brand-50 border border-brand-200 rounded-xl px-4 py-2 mb-6">
-                <span className="font-sans text-xs text-ink-muted">Price per ticket</span>
-                <span className="font-serif text-2xl text-brand font-semibold">
+              <div className="inline-flex items-baseline gap-2 bg-black rounded-xl px-4 py-2.5 mb-6">
+                <span className="font-sans text-xs text-white/60">Price per ticket</span>
+                <span className="font-serif text-2xl text-white font-semibold">
                   {e.price === 0 ? 'Free' : formatCurrency(e.price)}
                 </span>
               </div>
@@ -191,12 +191,12 @@ export default async function EventPage({ params }: Props) {
                         This session is fully booked. Follow us on Instagram to hear about the next one!
                       </p>
                       <a
-                        href="https://www.instagram.com/chinna_viramam"
+                        href="https://www.instagram.com/houseofhangouts"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="btn-outline"
                       >
-                        Follow @chinna_viramam
+                        Follow @houseofhangouts
                       </a>
                     </div>
                   ) : (
